@@ -1,13 +1,12 @@
-using System.Reflection;
-
 using SteamCylinder.Core;
+using SteamCylinder.Shared;
+using SteamCylinder.Services.Config;
 
 namespace SteamCylinder.Services.SteamCMD;
 
 public sealed partial class SteamCMD : ISteamCMD
 {
-    private readonly string _steamCmdStandardLocation = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!, "steamcmd");
-
+    private readonly string _steamCmdStandardLocation = PathUtility.ResolvePath("steamcmd");
     private string _executableFileName = string.Empty;
 
     private string _installDirectory = string.Empty;
@@ -17,9 +16,13 @@ public sealed partial class SteamCMD : ISteamCMD
     private string _username = string.Empty;
     private string _password = string.Empty;
 
+    private IConfig config = null!;
+
     public void Initialize(ServiceLocator serviceLocator)
     {
-    
+        config = serviceLocator.Get<IConfig>();
+
+        SetInstallDirectory(PathUtility.ResolvePath(config.Data.LibraryLocation));
     }
 
     public string GetInstallDirectory() => _installDirectory;
