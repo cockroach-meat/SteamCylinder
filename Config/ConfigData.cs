@@ -10,7 +10,7 @@ public sealed class ConfigData
 
 public sealed class AuthConfigData
 {
-    public string? SteamWebAPIToken { get; set; }
-    public string? SteamCMDUsername { get; set; }
-    public string? SteamCMDPassword { get; set; }
+    public string? WebAPIToken { get; set; }
+    public string? Username { get; set; }
+    public string? Id { get; set; }
 }

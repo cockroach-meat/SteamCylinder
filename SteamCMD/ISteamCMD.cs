@@ -28,4 +28,5 @@ public interface ISteamCMD : IService
     Task<bool> UpdateAppAsync(int appId, bool validate = true);
 
     Task<SteamAppInfo> GetAppInfoAsync(int appId);
+    Task<IEnumerable<SteamAppInfo>> GetAppsInfoAsync(params int[] appIds);
 }

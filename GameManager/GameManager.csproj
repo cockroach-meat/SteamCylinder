@@ -4,6 +4,7 @@
     <ProjectReference Include="..\Shared\Shared.csproj" />
     <ProjectReference Include="..\Core\Core.csproj" />
     <ProjectReference Include="..\SteamCMD\SteamCMD.csproj" />
+    <ProjectReference Include="..\SteamWebAPI\SteamWebAPI.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

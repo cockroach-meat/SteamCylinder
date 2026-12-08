@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 using SteamCylinder.Core;
 using SteamCylinder.Shared;
 using SteamCylinder.Services.Config;
@@ -6,6 +8,8 @@ namespace SteamCylinder.Services.SteamCMD;
 
 public sealed partial class SteamCMD : ISteamCMD
 {
+    private readonly Regex _idRegex = new(@"Logging in user '.+' \[U:1:(\d+)\]", RegexOptions.Singleline | RegexOptions.Compiled);
+
     private readonly string _steamCmdStandardLocation = PathUtility.ResolvePath("steamcmd");
     private string _executableFileName = string.Empty;
 
@@ -16,13 +20,13 @@ public sealed partial class SteamCMD : ISteamCMD
     private string _username = string.Empty;
     private string _password = string.Empty;
 
-    private IConfig config = null!;
+    private IConfig _config = null!;
 
     public void Initialize(ServiceLocator serviceLocator)
     {
-        config = serviceLocator.Get<IConfig>();
+        _config = serviceLocator.Get<IConfig>();
 
-        SetInstallDirectory(PathUtility.ResolvePath(config.Data.LibraryLocation));
+        SetInstallDirectory(PathUtility.ResolvePath(_config.Data.LibraryLocation));
     }
 
     public string GetInstallDirectory() => _installDirectory;
@@ -59,7 +63,19 @@ public sealed partial class SteamCMD : ISteamCMD
         _username = username;
         _password = password;
 
-        await ExecuteCommandAsync($"login \"{username}\" \"{password}\"");
+        await ExecuteCommandAsync($"login \"{username}\" {(password.Length == 0 ? "": ("\"" + password + "\""))} +@NoPromptForPassword 1");
+
+        if (string.IsNullOrEmpty(_config.Data.Auth.Id))
+        {
+            Match match = _idRegex.Match(Output);
+
+            if (match.Success)
+            {
+                // v3 to v4
+                _config.Data.Auth.Id = (76561197960265728 + int.Parse(match.Groups[1].ToString())).ToString();
+                _config.Save();
+            }
+        }
 
         if (OutputContains("Steam Guard code:"))
         {

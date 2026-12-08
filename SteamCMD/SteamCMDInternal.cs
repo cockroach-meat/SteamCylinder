@@ -13,33 +13,43 @@ public sealed partial class SteamCMD : ISteamCMD
         return Regex.Replace(input, @"\x1b\[\d+m", "");
     }
 
-    private async Task ExecuteCommandAsync(string command, string commandPre = "")
+    private async Task ExecuteCommandAsync(string command, string commandPre = "", bool raw = false)
     {
         Process process = new();
         process.StartInfo.RedirectStandardInput = true;
         process.StartInfo.RedirectStandardOutput = true;
         process.StartInfo.FileName = _executableFileName;
 
-        process.StartInfo.Arguments = (string.IsNullOrEmpty(commandPre) ? "" : "+" + commandPre) + " +@sSteamCmdForcePlatformType " + (_platform == SteamCMDPlatform.Windows ? "windows" : "linux");
-
-        if (_loggedIn)
+        if (raw)
         {
-            process.StartInfo.Arguments += $" +login \"{_username}\" \"{_password}\"";
+            process.StartInfo.Arguments = $"{command} +quit";
         }
+        else
+        {
+            process.StartInfo.Arguments = (string.IsNullOrEmpty(commandPre) ? "" : "+" + commandPre) + " +@sSteamCmdForcePlatformType " + (_platform == SteamCMDPlatform.Windows ? "windows" : "linux");
 
-        process.StartInfo.Arguments += $" +{command} +quit";
+            if (_loggedIn)
+            {
+                process.StartInfo.Arguments += $" +login \"{_username}\" \"{_password}\"";
+            }
+
+            process.StartInfo.Arguments += $" +{command} +quit";
+        }
 
         Console.WriteLine("Running SteamCMD with " + process.StartInfo.Arguments);
 
         process.Start();
+
+        process.OutputDataReceived += (_, eventArgs) =>
+        {
+            Output += eventArgs.Data + Environment.NewLine;
+        };
+
+        process.BeginOutputReadLine();
         await process.StandardInput.WriteLineAsync();
         await process.StandardInput.DisposeAsync();
+
         await process.WaitForExitAsync();
-
-        Output = await process.StandardOutput.ReadToEndAsync();
-
-        process.StandardInput.Close();
-        process.StandardOutput.Close();
     }
 
     private bool OutputContains(params string[] queries)
