@@ -13,23 +13,24 @@ public class Config : IConfig
 
     public void Initialize(ServiceLocator serviceLocator)
     {
+        Load();
     }
 
-    public async Task LoadAsync()
+    public void Load()
     {
         if (File.Exists(FilePath))
         {
-            Data = JsonSerializer.Deserialize<ConfigData>(await File.ReadAllTextAsync(FilePath)) ?? new();
+            Data = JsonSerializer.Deserialize<ConfigData>(File.ReadAllText(FilePath)) ?? new();
         }
         else
         {
             Data = new();
-            await SaveAsync();
+            Save();
         }
     }
 
-    public async Task SaveAsync()
+    public void Save()
     {
-        await File.WriteAllTextAsync(FilePath, JsonSerializer.Serialize(Data));
+        File.WriteAllText(FilePath, JsonSerializer.Serialize(Data));
     }
 }

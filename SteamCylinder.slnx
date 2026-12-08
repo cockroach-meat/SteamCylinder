@@ -2,6 +2,7 @@
   <Project Path="Bootstrap/Bootstrap.csproj" />
   <Project Path="Config/Config.csproj" />
   <Project Path="Core/Core.csproj" />
+  <Project Path="SteamWebAPI/SteamWebAPI.csproj" />
   <Project Path="UI/UI.csproj" />
   <Project Path="SteamCMD/SteamCMD.csproj" />
   <Project Path="Shared/Shared.csproj" />

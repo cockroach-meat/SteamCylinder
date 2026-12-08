@@ -6,6 +6,6 @@ public interface IConfig : IService
 {
     string FilePath { get; set; }
     ConfigData Data { get; set; }
-    Task LoadAsync();
-    Task SaveAsync();
+    void Load();
+    void Save();
 }
