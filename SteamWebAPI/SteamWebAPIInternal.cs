@@ -7,7 +7,6 @@ namespace SteamCylinder.Services.SteamWebAPI;
 public partial class SteamWebAPI : ISteamWebAPI
 {
     private readonly string _baseUrl = "https://api.steampowered.com";
-    private readonly HttpClient _client = new();
 
     private async Task<T?> RequestAsync<T>(string method, IDictionary<string, object> parameters)
     {
@@ -22,7 +21,7 @@ public partial class SteamWebAPI : ISteamWebAPI
 
         builder.Query = query.ToString();
 
-        using HttpResponseMessage response = await _client.GetAsync(builder.ToString());
+        using HttpResponseMessage response = await _httpClient.GetAsync(builder.ToString());
         response.EnsureSuccessStatusCode();
 
         return JsonSerializer.Deserialize<T>(await response.Content.ReadAsStringAsync());
