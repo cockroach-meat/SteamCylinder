@@ -2,7 +2,7 @@ namespace SteamCylinder.Core;
 
 public class HttpClientProxy(HttpClient httpClient) : IHttpClient
 {
-    public HttpClient HttpClient { get; set; } = httpClient;
+    private HttpClient _httpClient { get; set; } = httpClient;
 
     public void Initialize(ServiceLocator serviceLocator)
     {
@@ -10,6 +10,6 @@ public class HttpClientProxy(HttpClient httpClient) : IHttpClient
 
     public async Task<HttpResponseMessage> GetAsync(string url)
     {
-        return await HttpClient.GetAsync(url);
+        return await _httpClient.GetAsync(url);
     }
 }
