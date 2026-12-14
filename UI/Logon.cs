@@ -1,9 +1,10 @@
-﻿namespace UI;
-
-public partial class Logon
+﻿namespace UI
 {
-    public Logon()
+    public partial class Logon
     {
-        InitializeComponent();
+        public void LoginButtonClicked()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
