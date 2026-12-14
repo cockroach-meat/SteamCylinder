@@ -9,8 +9,8 @@ public partial class SteamWebAPI : ISteamWebAPI
     private IConfig _config = null!;
     private IHttpClient _httpClient = null!;
 
-    private string _token { get => _config.Data?.Auth?.WebAPIToken ?? string.Empty; }
-    private string _steamid { get => _config.Data?.Auth?.Id ?? string.Empty; }
+    private string _token { get => _config.Data.Auth?.WebAPIToken ?? string.Empty; }
+    private string _steamid { get => _config.Data.Auth?.Id ?? string.Empty; }
 
     public void Initialize(ServiceLocator serviceLocator)
     {
