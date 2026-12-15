@@ -12,6 +12,7 @@ public enum SteamCMDPlatform
 public interface ISteamCMD : IService
 {
     string Output { get; }
+    bool IsInstalled { get; }
     bool IsSteamGuardCodeNeeded { get; }
 
     ISteamCMD SetExecutable(string fileName);

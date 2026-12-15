@@ -20,6 +20,8 @@ public sealed partial class SteamCMD : ISteamCMD
     private string _username = string.Empty;
     private string _password = string.Empty;
 
+    public bool IsInstalled { get => File.Exists(GetExecutablePath()); }
+
     private IConfig _config = null!;
 
     public void Initialize(ServiceLocator serviceLocator)
