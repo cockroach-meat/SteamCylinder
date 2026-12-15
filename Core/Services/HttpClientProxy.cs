@@ -12,4 +12,9 @@ public class HttpClientProxy(HttpClient httpClient) : IHttpClient
     {
         return await _httpClient.GetAsync(url);
     }
+
+    public async Task<byte[]> GetByteArrayAsync(string url)
+    {
+        return await _httpClient.GetByteArrayAsync(url);
+    }
 }

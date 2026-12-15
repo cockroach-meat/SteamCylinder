@@ -7,6 +7,7 @@
   <Project Path="Tests/Tests.csproj" />
   <Project Path="UI/UI.csproj" />
   <Project Path="SteamCMD/SteamCMD.csproj" />
+  <Project Path="GamePatcher/GamePatcher.csproj" />
   <Project Path="Shared/Shared.csproj" />
   <Project Path="GameManager/GameManager.csproj" />
 </Solution>

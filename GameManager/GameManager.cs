@@ -80,9 +80,10 @@ public sealed class GameManager : IGameManager
         }
 
         SteamAppInfo gameInfo = await _steamCmd.GetAppInfoAsync(appId);
-        SteamAppInfo webGameInfo = (await _webApi.GetOwnedGamesAsync()).First(a => a.Id == appId);
+        SteamAppInfo? webGameInfo = (await _webApi.GetOwnedGamesAsync()).FirstOrDefault(a => a.Id == appId);
 
-        gameInfo.MergeWith(webGameInfo);
+        if (webGameInfo is not null)
+            gameInfo.MergeWith(webGameInfo);
 
         await File.WriteAllTextAsync(Path.Combine(_steamCmd.GetInstallDirectory(), appId.ToString(), "appinfo.json"), JsonSerializer.Serialize(gameInfo));
 

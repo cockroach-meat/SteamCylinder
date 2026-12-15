@@ -7,6 +7,11 @@ public sealed partial class SteamCMD : ISteamCMD
 {
     private string GetArchiveURL()
     {
+        if (!string.IsNullOrEmpty(_config.Data.UrlOverride.SteamCMDUrl))
+        {
+            return _config.Data.UrlOverride.SteamCMDUrl;
+        }
+
         if (OperatingSystem.IsWindows())
         {
             return "https://client-update.steamstatic.com/installer/steamcmd.zip";
@@ -107,8 +112,7 @@ public sealed partial class SteamCMD : ISteamCMD
 
         Directory.CreateDirectory(_steamCmdStandardLocation);
 
-        using HttpClient httpClient = new();
-        await File.WriteAllBytesAsync(archivePath, await httpClient.GetByteArrayAsync(GetArchiveURL()));
+        await File.WriteAllBytesAsync(archivePath, await _httpClient.GetByteArrayAsync(GetArchiveURL()));
 
         if (!File.Exists(archivePath))
         {
