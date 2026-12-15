@@ -14,7 +14,7 @@ public sealed partial class SteamCMD : ISteamCMD
     private string _executableFileName = string.Empty;
 
     private string _installDirectory = string.Empty;
-    private SteamCMDPlatform _platform = OperatingSystem.IsWindows() ? SteamCMDPlatform.Windows : SteamCMDPlatform.Linux;
+    private SteamCMDPlatform _platform = SteamCMDPlatform.Windows; //OperatingSystem.IsWindows() ? SteamCMDPlatform.Windows : SteamCMDPlatform.Linux;
 
     private bool _loggedIn = false;
     private string _username = string.Empty;
@@ -23,10 +23,12 @@ public sealed partial class SteamCMD : ISteamCMD
     public bool IsInstalled { get => File.Exists(GetExecutablePath()); }
 
     private IConfig _config = null!;
+    private IHttpClient _httpClient = null!;
 
     public void Initialize(ServiceLocator serviceLocator)
     {
         _config = serviceLocator.Get<IConfig>();
+        _httpClient = serviceLocator.Get<IHttpClient>();
 
         SetInstallDirectory(PathUtility.ResolvePath(_config.Data.LibraryLocation));
     }

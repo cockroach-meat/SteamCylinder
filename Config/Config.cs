@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Diagnostics;
 
 using SteamCylinder.Core;
 using SteamCylinder.Shared;
@@ -32,5 +33,23 @@ public class Config : IConfig
     public void Save()
     {
         File.WriteAllText(FilePath, JsonSerializer.Serialize(Data));
+    }
+
+    public ProcessStartInfo WrapExecutable(string fileName, string arguments)
+    {
+        ProcessStartInfo startInfo = new();
+
+        if (OperatingSystem.IsLinux())
+        {
+            startInfo.FileName = Data.LinuxExeLauncher;
+            startInfo.Arguments = $"\"{fileName}\" {arguments}";
+        }
+        else
+        {
+            startInfo.FileName = fileName;
+            startInfo.Arguments = arguments;
+        }
+
+        return startInfo;
     }
 }

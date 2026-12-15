@@ -51,7 +51,7 @@ public sealed partial class SteamCMD : ISteamCMD
         int startIndex = Output.IndexOf(Environment.NewLine, Output.IndexOf("AppID"));
         int endIndex = Output.IndexOf(Environment.NewLine + "}") + (Environment.NewLine + "}").Length;
 
-        Console.WriteLine(Output.Substring(startIndex, endIndex - startIndex));
+        // Console.WriteLine(Output.Substring(startIndex, endIndex - startIndex));
 
         dynamic data = VdfConvert.Deserialize(Output.Substring(startIndex, endIndex - startIndex));
 
