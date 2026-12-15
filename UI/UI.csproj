@@ -11,4 +11,14 @@
     <PackageReference Include="GirCore.Gtk-4.0" Version="0.8.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+    <ProjectReference Include="..\AuthManager\AuthManager.csproj" />
+    <ProjectReference Include="..\GameManager\GameManager.csproj" />
+    <ProjectReference Include="..\Config\Config.csproj" />
+    <ProjectReference Include="..\SteamCMD\SteamCMD.csproj" />
+    <ProjectReference Include="..\SteamWebAPI\SteamWebAPI.csproj" />
+  </ItemGroup>
+
 </Project>
