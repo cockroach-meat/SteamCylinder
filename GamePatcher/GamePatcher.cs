@@ -1,6 +1,8 @@
 using System.Diagnostics;
 
-using Aspose.Zip.SevenZip;
+using SharpCompress.Common;
+using SharpCompress.Archives;
+using SharpCompress.Archives.SevenZip;
 
 using SteamCylinder.Core;
 using SteamCylinder.Shared;
@@ -38,12 +40,24 @@ public class GamePatcher : IGamePatcher
         if (!File.Exists(archivePath))
             throw new FileNotFoundException(archivePath);
 
-        using (SevenZipArchive archive = new(archivePath))
+        DictionarySizeLimits.Lzma2 = long.MaxValue;
+
+        await using (IAsyncArchive archive = await SevenZipArchive.OpenAsyncArchive(archivePath))
         {
-            archive.ExtractToDirectory(_gbeDirectory);
+            await foreach (IArchiveEntry entry in archive.EntriesAsync)
+            {
+                if (entry.IsDirectory)
+                    continue;
+
+                await entry.WriteToDirectoryAsync(_gbeDirectory, new ExtractionOptions
+                {
+                    ExtractFullPath = true,
+                    Overwrite = true
+                });
+            }
         }
 
-        // File.Delete(archivePath);
+        File.Delete(archivePath);
     }
 
     private string? FindSteamAPIDLL(string directory)
@@ -96,7 +110,7 @@ public class GamePatcher : IGamePatcher
 
         await File.WriteAllTextAsync(Path.Combine(steamSettingsDirectory, "steam_appid.txt"), appId.ToString());
 
-        string gbeDll = Path.Combine(_gbeDirectory, "release", "regular");
+        string gbeDll = Path.Combine(_gbeDirectory, "release", "experimental");
         string generateInterfaces = Path.Combine(_gbeDirectory, "release", "tools", "generate_interfaces", "generate_interfaces_");
 
         if (Path.GetFileName(steamApiDll) == "steam_api64.dll")
