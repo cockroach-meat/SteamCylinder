@@ -53,9 +53,13 @@ internal class Window
         return BaseWindow.New(Application, CreateControls, HandleWindowOpenAsync);
     }
 
-    protected virtual void Open<T>() where T : Window
+    protected virtual void Open<T>(params object[] args) where T : Window
     {
-        T? window = Activator.CreateInstance(typeof(T), [Services, Application]) as T;
+        List<object> arguments = new();
+        arguments.Add(Services);
+        arguments.Add(Application);
+        arguments.AddRange(args);
+        T? window = Activator.CreateInstance(typeof(T), arguments.ToArray()) as T;
         if (window is null)
             throw new InvalidOperationException($"Failed to instantiate {typeof(T).FullName}");
 

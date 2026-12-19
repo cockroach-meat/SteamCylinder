@@ -43,7 +43,11 @@ public sealed class GameManager : IGameManager
             appInfo.IsInstalled = !notInstalled.Contains(appInfo.Id);
             Console.WriteLine($"Processing {appInfo.Id}");
 
-            if (!appInfo.IsInstalled && full)
+            if (appInfo.IsInstalled)
+            {
+                appInfo.MergeWith(await GetGameInfoAsync(appInfo.Id));
+            }
+            else if (full)
             {
                 appInfo.MergeWith(notInstalledGames.First(g => g.Id == appInfo.Id));
             }
