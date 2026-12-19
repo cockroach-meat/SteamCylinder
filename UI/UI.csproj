@@ -19,6 +19,7 @@
     <ProjectReference Include="..\Config\Config.csproj" />
     <ProjectReference Include="..\SteamCMD\SteamCMD.csproj" />
     <ProjectReference Include="..\SteamWebAPI\SteamWebAPI.csproj" />
+    <ProjectReference Include="..\GamePatcher\GamePatcher.csproj" />
   </ItemGroup>
 
 </Project>

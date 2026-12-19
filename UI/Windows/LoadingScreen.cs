@@ -1,6 +1,7 @@
 using SteamCylinder.Core;
 using SteamCylinder.Services.SteamCMD;
 using SteamCylinder.Services.AuthManager;
+using SteamCylinder.Services.GamePatcher;
 
 namespace SteamCylinder.Services.UI.Windows;
 
@@ -63,7 +64,12 @@ internal class LoadingScreen : Window
     protected override async Task HandleWindowOpenAsync(BaseWindow window)
     {
         ISteamCMD steamCMD = Services.Get<ISteamCMD>();
-        IAuthManager authManager = Services.Get<IAuthManager>();
+        IAuthManager authManager = Services.Get<IAuthManager >();
+        IGamePatcher gamePatcher = Services.Get<IGamePatcher>();
+
+        _loadingLabel.SetText("Проверка GBE...");
+
+        await gamePatcher.EnsureDownloadGBEAsync();
 
         _loadingLabel.SetText("Пожалуйста, подождите...");
 

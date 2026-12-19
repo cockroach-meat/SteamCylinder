@@ -1,5 +1,7 @@
 ﻿using SteamCylinder.Core;
+using SteamCylinder.Services.Config;
 using SteamCylinder.Services.GameManager;
+using SteamCylinder.Services.GamePatcher;
 using SteamCylinder.Shared;
 
 namespace SteamCylinder.Services.UI.Windows;
@@ -8,6 +10,8 @@ internal class Library : Window
 {
     private IGameManager _gameManager = null!;
     private IHttpClient _httpClient = null!;
+    private IGamePatcher _gamePatcher = null!;
+    private IConfig _config = null!;
 
     private readonly List<SteamAppInfo> _games = [];
     // private readonly Dictionary<int, Gdk.Texture> _icons = new(); // это дело я реализовать не успею
@@ -43,13 +47,17 @@ internal class Library : Window
         _gamesList.OnActivate += (sender, args) =>
         {
             if (_selection.GetObject(args.Position) is LibraryGameItem item)
-                _ = LaunchGameAsync(item.Info);
+                _ = ActivateGameAsync(item.Info);
         };
 
         Gtk.ScrolledWindow listScrolled = Gtk.ScrolledWindow.New();
         listScrolled.SetPolicy(Gtk.PolicyType.Never, Gtk.PolicyType.Automatic);
         listScrolled.SetVexpand(true);
         listScrolled.SetChild(_gamesList);
+        listScrolled.SetMarginStart(10);
+        listScrolled.SetMarginEnd(10);
+        listScrolled.SetMarginTop(10);
+        listScrolled.SetMarginBottom(10);
 
 
         //
@@ -70,6 +78,8 @@ internal class Library : Window
     {
         _gameManager = Services.Get<IGameManager>();
         _httpClient = Services.Get<IHttpClient>();
+        _gamePatcher = Services.Get<IGamePatcher>();
+        _config = Services.Get<IConfig>();
 
         await LoadGamesAsync();
     }
@@ -150,60 +160,12 @@ internal class Library : Window
         }
     }
 
-    private async Task LaunchGameAsync(SteamAppInfo game)
+    public async Task ActivateGameAsync(SteamAppInfo game)
     {
-        if (_busy) return;
-
-        if (!game.IsInstalled)
-        {
-            // Установку не завезли
-            return;
-        }
-
-        _busy = true;
-
-        try
-        {
-            if (game.Directory.Length == 0 || game.ExecutableName.Length == 0)
-            {
-                SteamAppInfo details = await _gameManager.GetGameInfoAsync(game.Id);
-                game.MergeWith(details);
-            }
-
-            string executablePath = game.ExecutablePath;
-
-            if (!File.Exists(executablePath))
-                throw new FileNotFoundException("Исполняемый файл не найден", executablePath);
-
-
-
-            System.Diagnostics.ProcessStartInfo startInfo = new()
-            {
-                WorkingDirectory = game.Directory,
-                UseShellExecute = false
-            };
-
-            if (OperatingSystem.IsLinux() && executablePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
-            {
-                startInfo.FileName = "wine";
-                startInfo.ArgumentList.Add(executablePath);
-            }
-            else
-            {
-                startInfo.FileName = executablePath;
-            }
-
-            System.Diagnostics.Process.Start(startInfo);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"{ex.GetType().FullName}: {ex.Message}");
-        }
-        finally
-        {
-            _busy = false;
-        }
+        Open<GameInfo>(game);
     }
+
+
 
 }
 
