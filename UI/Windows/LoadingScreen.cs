@@ -79,6 +79,7 @@ internal class LoadingScreen : Window
                 if (authResult)
                 {
                     Console.WriteLine("Library should open");
+                    Open<Library>();
                     // Library library = Library.New();
                     // library.Application = Application;
                     // library.Present();

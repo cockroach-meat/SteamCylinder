@@ -20,7 +20,7 @@ public class UI : IUI
 
         application.OnActivate += (sender, args) =>
         {
-
+            Console.WriteLine("Мыр");
             LoadingScreen loadingScreen = new(_serviceLocator, application);
             BaseWindow window = loadingScreen.CreateWindow();
             window.Present();
