@@ -33,6 +33,7 @@ public class GamePatcher : IGamePatcher
             return;
 
         Directory.CreateDirectory(_gbeDirectory);
+        Console.WriteLine("sisi masisi");
 
         string archivePath = Path.Combine(Path.GetTempPath(), "gbe.7z");
         await File.WriteAllBytesAsync(archivePath, await _httpClient.GetByteArrayAsync(_config.Data.UrlOverride.GbeUrl ?? _defaultGbeUrl));
@@ -41,6 +42,8 @@ public class GamePatcher : IGamePatcher
             throw new FileNotFoundException(archivePath);
 
         DictionarySizeLimits.Lzma2 = long.MaxValue;
+
+        Console.WriteLine("sisi masisi 2");
 
         await using (IAsyncArchive archive = await SevenZipArchive.OpenAsyncArchive(archivePath))
         {
