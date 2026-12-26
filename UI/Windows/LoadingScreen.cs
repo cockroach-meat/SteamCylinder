@@ -7,6 +7,9 @@ namespace SteamCylinder.Services.UI.Windows;
 
 internal class LoadingScreen : Window
 {
+    private Gtk.Picture _splashImage = null!;
+    private Gtk.WindowHandle _windowHandle = null!;
+    private Gtk.Overlay _windowOverlay = null!;
     private Gtk.Label _loadingLabel = null!;
     // private Gtk.ProgressBar _progressBar = null!;
     // private Gtk.Button _cancelButton = null!;
@@ -17,13 +20,39 @@ internal class LoadingScreen : Window
     protected override void CreateControls(BaseWindow window)
     {
         //
+        // _splashImage
+        //
+        _splashImage = Gtk.Picture.NewForFilename($"{Path.GetDirectoryName(Environment.ProcessPath)}{Path.DirectorySeparatorChar}assets{Path.DirectorySeparatorChar}logo.png");
+        _splashImage.SetHexpand(true);
+        _splashImage.SetVexpand(true);
+        _splashImage.SetContentFit(Gtk.ContentFit.Contain);
+
+        //
         // _loadingLabel
         //
         _loadingLabel = Gtk.Label.New(string.Empty);
-        _loadingLabel.SetMarginStart(10);
-        _loadingLabel.SetMarginEnd(10);
-        _loadingLabel.SetMarginTop(10);
-        _loadingLabel.SetMarginBottom(10);
+        _loadingLabel.SetHalign(Gtk.Align.Start);
+        _loadingLabel.SetValign(Gtk.Align.End);
+        _loadingLabel.SetMarkup(string.Empty);
+        // _loadingLabel.SetMarginStart(10);
+        // _loadingLabel.SetMarginEnd(10);
+        // _loadingLabel.SetMarginTop(10);
+        // _loadingLabel.SetMarginBottom(10);
+
+        //
+        // _windowOverlay
+        //
+        _windowOverlay = Gtk.Overlay.New();
+        _windowOverlay.SetChild(_splashImage);
+        _windowOverlay.AddOverlay(_loadingLabel);
+
+        //
+        // _windowHandle
+        //
+        _windowHandle = Gtk.WindowHandle.New();
+        _windowHandle.SetChild(_windowOverlay);
+        _windowHandle.SetHexpand(true);
+        _windowHandle.SetVexpand(true);
 
         //
         // ProgressBar
@@ -49,16 +78,19 @@ internal class LoadingScreen : Window
         // VerticalBox
         //
         _verticalBox = Gtk.Box.New(Gtk.Orientation.Vertical, 0);
+        _verticalBox.Append(_windowHandle);
         _verticalBox.Append(_loadingLabel);
+        // _verticalBox.Append(_progressBar);
 
         //
         // Window
         //
         window.Title = "Loading...";
-        window.SetDefaultSize(300, 30);
+        window.SetDefaultSize(300, 60);
+        window.SetSizeRequest(300, 60);
         window.Child = _verticalBox;
         window.Resizable = false;
-        window.Titlebar?.Visible = false;
+        window.Decorated = false;
     }
 
     protected override async Task HandleWindowOpenAsync(BaseWindow window)
@@ -67,11 +99,11 @@ internal class LoadingScreen : Window
         IAuthManager authManager = Services.Get<IAuthManager >();
         IGamePatcher gamePatcher = Services.Get<IGamePatcher>();
 
-        _loadingLabel.SetText("Проверка GBE...");
+        _loadingLabel.SetMarkup("<span foreground='black'>Checking GBE...</span>");
 
         await gamePatcher.EnsureDownloadGBEAsync();
 
-        _loadingLabel.SetText("Пожалуйста, подождите...");
+        _loadingLabel.SetMarkup("<span foreground='black'>Loading...</span>");
 
         if (steamCMD.IsInstalled)
         {
@@ -108,7 +140,7 @@ internal class LoadingScreen : Window
         }
         else
         {
-            _loadingLabel.SetText("Скачивание SteamCMD...");
+            _loadingLabel.SetMarkup("<span foreground='black'>Downloading SteamCMD...</span>");
             await steamCMD.EnsureDownloadAsync();
 
             await HandleWindowOpenAsync(window);
