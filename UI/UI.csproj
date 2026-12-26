@@ -1,0 +1,32 @@
+﻿<?xml version="1.0"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="GirCore.Gtk-4.0" Version="0.8.1"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj"/>
+    <ProjectReference Include="..\Shared\Shared.csproj"/>
+    <ProjectReference Include="..\AuthManager\AuthManager.csproj"/>
+    <ProjectReference Include="..\GameManager\GameManager.csproj"/>
+    <ProjectReference Include="..\Config\Config.csproj"/>
+    <ProjectReference Include="..\SteamCMD\SteamCMD.csproj"/>
+    <ProjectReference Include="..\SteamWebAPI\SteamWebAPI.csproj"/>
+    <ProjectReference Include="..\GamePatcher\GamePatcher.csproj"/>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="assets\wide-capsule-placeholder.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Update="assets\logo.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+</Project>

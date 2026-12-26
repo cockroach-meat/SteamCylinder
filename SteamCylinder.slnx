@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="AuthManager/AuthManager.csproj" />
+  <Project Path="Bootstrap/Bootstrap.csproj" />
+  <Project Path="Config/Config.csproj" />
+  <Project Path="Core/Core.csproj" />
+  <Project Path="SteamWebAPI/SteamWebAPI.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+  <Project Path="UI/UI.csproj" />
+  <Project Path="SteamCMD/SteamCMD.csproj" />
+  <Project Path="GamePatcher/GamePatcher.csproj" />
+  <Project Path="Shared/Shared.csproj" />
+  <Project Path="GameManager/GameManager.csproj" />
+</Solution>
