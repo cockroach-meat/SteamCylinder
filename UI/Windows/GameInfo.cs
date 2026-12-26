@@ -13,7 +13,7 @@ internal class GameInfo : Window
     private IGamePatcher _gamePatcher = null!;
     private IConfig _config = null!;
 
-    private Gtk.Image _gameWideCapsule = null!;
+    private Gtk.Picture _gameWideCapsule = null!;
     private Gtk.Label _nameLabel = null!;
     private Gtk.Label _devLabel = null!;
 
@@ -38,6 +38,13 @@ internal class GameInfo : Window
         _playButton.OnClicked += (_, _) => _ = PlayButtonClicked();
 
         //
+        // _gameWideCapsule
+        //
+        _gameWideCapsule = Gtk.Picture.NewForFilename($"{Path.GetDirectoryName(Environment.ProcessPath)}{Path.DirectorySeparatorChar}assets{Path.DirectorySeparatorChar}wide-capsule-placeholder.jpg");
+        _gameWideCapsule.SetHexpand(true);
+        _gameWideCapsule.SetContentFit(Gtk.ContentFit.Cover);
+
+        //
         // _nameLabel
         //
         _nameLabel = Gtk.Label.New("");
@@ -60,7 +67,7 @@ internal class GameInfo : Window
         // Content
         //
         Gtk.Box content = Gtk.Box.New(Gtk.Orientation.Vertical, 0);
-        //content.Append(_gameWideCapsule);
+        content.Append(_gameWideCapsule);
         content.Append(_nameLabel);
         content.Append(_devLabel);
         content.Append(_playButton);
@@ -69,7 +76,7 @@ internal class GameInfo : Window
         // Window
         //
         window.Title = "Об игре";
-        window.SetDefaultSize(400, 600);
+        window.SetDefaultSize(400, 300);
         window.SetChild(content);
     }
 
@@ -86,6 +93,9 @@ internal class GameInfo : Window
         }
 
         _devLabel.SetText($"By {_appInfo.Developer}");
+
+        Console.WriteLine(_appInfo.CapsuleURL);
+        _gameWideCapsule.SetFilename(_appInfo.CapsuleURL);
     }
 
     private async Task PlayButtonClicked()
